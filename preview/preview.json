@@ -1,0 +1,21 @@
+{
+  "kind": "scada-preview",
+  "version": 3,
+  "app": "proof-app6",
+  "language": "HTML/CSS/JS",
+  "replica_type": "html-live",
+  "fidelity": "Live",
+  "frame": "phone",
+  "preview": "preview/preview.html",
+  "generated_from": [
+    "index.html"
+  ],
+  "screens": [
+    {
+      "name": "Main",
+      "title": "Lumen \u2014 Brilliant White Mini Game",
+      "source": "index.html"
+    }
+  ],
+  "honest_limits": "The real page inside the Stage frame frame with sibling CSS/JS inlined; images/fonts from files or the web are blocked by Stage CSP."
+}
