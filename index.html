@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f9fd" />
+  <meta name="description" content="Lumen — a brilliant white browser mini game. Catch the light, dodge the eclipse, chase your best score." />
+  <title>Lumen — Brilliant White Mini Game</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23ffd66b'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23b79cff' stroke-width='3' stroke-dasharray='4 7'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="blob blob-rose"></span>
+    <span class="blob blob-sky"></span>
+    <span class="blob blob-mint"></span>
+    <span class="blob blob-violet"></span>
+  </div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand" aria-label="Lumen">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img">
+            <defs>
+              <linearGradient id="lumenGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffd66b" />
+                <stop offset="55%" stop-color="#ff9fc4" />
+                <stop offset="100%" stop-color="#9d8cff" />
+              </linearGradient>
+            </defs>
+            <circle cx="24" cy="24" r="15" fill="url(#lumenGrad)" />
+            <circle cx="24" cy="24" r="21" fill="none" stroke="#c9d4ea" stroke-width="2" stroke-dasharray="3 6" />
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>LUMEN</strong>
+          <small>brilliant white mini game</small>
+        </span>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="soundBtn" type="button" aria-label="Mute sound" aria-pressed="false" title="Sound on">
+          <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="ghost-btn" id="pauseBtn" type="button" disabled aria-label="Pause game">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></svg>
+          <span>Pause</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero" id="hero" aria-label="Game">
+      <div class="hud" id="hud">
+        <div class="hud-card score-card">
+          <span class="hud-label">Score</span>
+          <strong class="hud-value" id="scoreValue">0</strong>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">Best</span>
+          <strong class="hud-value" id="bestValue">0</strong>
+        </div>
+        <div class="hud-card">
+          <span class="hud-label">Level</span>
+          <strong class="hud-value" id="levelValue">1</strong>
+        </div>
+        <div class="hud-card lives-card">
+          <span class="hud-label">Lives</span>
+          <span class="hearts" id="hearts" aria-label="3 lives remaining"></span>
+        </div>
+      </div>
+
+      <div class="spectrum-row" aria-label="Spectrum charge">
+        <div class="spectrum-head">
+          <span class="hud-label">Spectrum</span>
+          <span class="spectrum-count" id="spectrumCount">0 / 8</span>
+        </div>
+        <div class="spectrum-track" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="spectrumTrack">
+          <span class="spectrum-fill" id="spectrumFill"></span>
+          <span class="spectrum-shine" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="stage-wrap" id="stageWrap">
+        <canvas id="gameCanvas" width="420" height="640" aria-label="Lumen playfield: move the glowing paddle to catch falling light orbs and avoid dark eclipse orbs." role="img"></canvas>
+
+        <div class="screen screen-start" id="screenStart">
+          <div class="start-card">
+            <span class="eyebrow">A brilliant little break</span>
+            <h1>Catch the light.<br /><span>Stay brilliant.</span></h1>
+            <p class="lede">Sweep your glow-paddle under falling pastel lights. Dodge the dark eclipses. Fill the spectrum to set off a brilliant white burst.</p>
+            <div class="how-chips" aria-label="How to play">
+              <span class="chip"><i class="dot dot-light"></i> Catch lights</span>
+              <span class="chip"><i class="dot dot-dark"></i> Dodge eclipses</span>
+              <span class="chip"><i class="dot dot-burst"></i> Fill spectrum</span>
+            </div>
+            <button class="primary-btn" id="playBtn" type="button">
+              <span>Play now</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg>
+            </button>
+            <p class="start-best">Personal best: <strong id="startBest">0</strong></p>
+          </div>
+        </div>
+
+        <div class="screen screen-pause" id="screenPause" hidden>
+          <div class="panel-card">
+            <span class="eyebrow">Take a breath</span>
+            <h2>Paused</h2>
+            <p class="lede">The light will wait. Your run is safe right here.</p>
+            <div class="button-stack">
+              <button class="primary-btn" id="resumeBtn" type="button"><span>Resume</span></button>
+              <button class="secondary-btn" id="restartFromPauseBtn" type="button">Restart run</button>
+              <button class="text-btn" id="quitBtn" type="button">Back to title</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen screen-over" id="screenOver" hidden>
+          <div class="panel-card">
+            <span class="eyebrow" id="overEyebrow">Run complete</span>
+            <h2 id="overTitle">So close to brilliant.</h2>
+            <div class="result-grid">
+              <div class="result-item"><span>Score</span><strong id="finalScore">0</strong></div>
+              <div class="result-item"><span>Best</span><strong id="finalBest">0</strong></div>
+              <div class="result-item"><span>Best combo</span><strong id="finalCombo">0</strong></div>
+              <div class="result-item"><span>Level</span><strong id="finalLevel">1</strong></div>
+            </div>
+            <p class="over-note" id="overNote"></p>
+            <div class="button-stack">
+              <button class="primary-btn" id="againBtn" type="button"><span>Play again</span></button>
+              <button class="text-btn" id="homeBtn" type="button">Back to title</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="under-stage">
+        <span class="hint"><kbd>←</kbd><kbd>→</kbd> or drag / move your pointer</span>
+        <span class="combo-pill" id="comboPill" aria-live="polite">Combo ×1</span>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>Made to feel like a deep breath in a bright room.</span>
+      <span class="foot-dot" aria-hidden="true"></span>
+      <span>No downloads. No sign-up. Just play.</span>
+    </footer>
+  </main>
+
+  <div class="sr-only" id="liveRegion" aria-live="polite"></div>
+  <noscript><p class="noscript">Lumen needs JavaScript to run. Please enable it and reload.</p></noscript>
+
+  <script src="js/game.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

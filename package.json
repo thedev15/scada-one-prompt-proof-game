@@ -1,0 +1,10 @@
+{
+  "name": "lumen-mini-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lumen \u2014 a brilliant white browser mini game. Catch the light, dodge the eclipse, fill the spectrum.",
+  "scripts": {
+    "test": "node tests/test_game.js && node tests/qa_dom.js",
+    "start": "python3 -m http.server 8080"
+  }
+}
